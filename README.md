@@ -26,7 +26,20 @@ Clean baselines done. Corruption experiments in progress.
 - Evaluation: repeated cross-validation without data leakage
 
 ## How to run
-TODO
+1. Open `01_baselines.ipynb` in Google Colab.
+2. Runtime > Change runtime type > select a GPU.
+3. Run the last two cells (package install, then the main cell). It takes about 1 minute on a GPU.
+4. The main cell downloads the three UCI datasets, runs all four models and writes `results_clean.csv`.
+
+## Reproducibility
+- Environment: Google Colab, Python 3.13, GPU runtime
+- Packages: tabpfn X.X.X, scikit-learn X.X.X, ucimlrepo X.X.X, pandas X.X.X, numpy X.X.X, torch X.X.X
+- TabPFN is pinned to the v2 weights (`ModelVersion.V2`)
+- Seeds: `RepeatedKFold(n_splits=5, n_repeats=2, random_state=0)`; all models use `random_state=0`
+- Data: UCI Concrete (id 165), Energy Efficiency (id 242, target Y1), Airfoil Self-Noise (id 291), all CC BY 4.0
+- Baselines are untuned defaults; equal tuning for all models is planned
+- Energy Efficiency is simulated (Ecotect), not real sensor data
+- Small numerical differences across runs or hardware are possible
 
 ## Reproducibility
 TODO: Python version, package versions, TabPFN release, random seeds.# robust-tabpfn-sensor-corruption
