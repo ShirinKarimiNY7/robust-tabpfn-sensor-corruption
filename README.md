@@ -33,7 +33,7 @@ Clean baselines done. Corruption experiments in progress.
 
 ## Reproducibility
 - Environment: Google Colab, Python 3.13, GPU runtime
-- Packages: tabpfn X.X.X, scikit-learn X.X.X, ucimlrepo X.X.X, pandas X.X.X, numpy X.X.X, torch X.X.X
+- Packages: tabpfn 10.0.0, scikit-learn 1.6.1, ucimlrepo 0.0.7, pandas 2.2.3, numpy 2.4.6, torch 2.14.1+cu130
 - TabPFN is pinned to the v2 weights (`ModelVersion.V2`)
 - Seeds: `RepeatedKFold(n_splits=5, n_repeats=2, random_state=0)`; all models use `random_state=0`
 - Data: UCI Concrete (id 165), Energy Efficiency (id 242, target Y1), Airfoil Self-Noise (id 291), all CC BY 4.0
