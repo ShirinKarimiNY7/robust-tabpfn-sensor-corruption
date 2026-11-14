@@ -48,6 +48,7 @@ Clean baselines, test-time noise and missing-value experiments are done. Censori
 - Baselines are untuned defaults; equal tuning for all models is planned
 - Energy Efficiency is simulated (Ecotect), not real sensor data
 - Small numerical differences across runs or hardware are possible
+- Corruption is seeded per dataset, fold, fault and level, so every model sees the same corrupted test set
 
 ## Results so far
 
