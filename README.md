@@ -47,8 +47,7 @@ Clean baselines, test-time noise and missing-value experiments are done. Censori
 - TabPFN is pinned to the v2 weights (`ModelVersion.V2`)
 - Seeds: `RepeatedKFold(n_splits=5, n_repeats=2, random_state=0)`; all models use `random_state=0`
 - Data: UCI Concrete (id 165), Energy Efficiency (id 242, target Y1), Airfoil Self-Noise (id 291), all CC BY 4.0
-- Baselines are untuned defaults; equal tuning for all models is planned
-- Energy Efficiency is simulated (Ecotect), not real sensor data
+- Baselines are tuned (30-trial random search); TabPFN uses its defaults. Notebooks 01 and 02 used untuned baselines and are kept as a record- Energy Efficiency is simulated (Ecotect), not real sensor data
 - Small numerical differences across runs or hardware are possible
 - Corruption is seeded per dataset, fold, fault and level, so every model sees the same corrupted test set
 
