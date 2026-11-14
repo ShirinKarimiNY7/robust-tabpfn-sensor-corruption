@@ -9,7 +9,7 @@ Random Forest, gradient boosting and an MLP. Test a simple strategy that
 flags suspicious values and adjusts prediction uncertainty.
 
 ## Status
-Clean baselines done. Corruption experiments in progress.
+Clean baselines, test-time noise and missing-value experiments are done. Censoring, drift and spike injectors are next.
 
 ## Notebooks
 - `01_baselines.ipynb`
@@ -17,6 +17,8 @@ Clean baselines done. Corruption experiments in progress.
     including the unshuffled-CV pitfall (MAE 8.14 vs 3.42). Kept as a record, not final results.
   - Last cell: final clean baselines, 3 datasets, 5x2 repeated CV, GPU.
     Output saved to `results_clean.csv`.
+
+- `02_corruption.ipynb`: clean-train / corrupted-test experiment. Gaussian noise (0.05–0.5 × feature std) and MCAR missing values (10–50% of cells) are applied to the test features only; 5-fold × 2 repeats, seed 0. Writes `results_corruption.csv`, `degradation.png` and `mae_curves.png`. A small last cell counts distinct values per feature.
 
 ## Plan
 - Datasets: Concrete Compressive Strength, Energy Efficiency, Airfoil Self-Noise (UCI)
@@ -40,3 +42,11 @@ Clean baselines done. Corruption experiments in progress.
 - Baselines are untuned defaults; equal tuning for all models is planned
 - Energy Efficiency is simulated (Ecotect), not real sensor data
 - Small numerical differences across runs or hardware are possible
+
+## Results so far
+
+- On clean data TabPFN v2 has the lowest mean MAE on all three datasets.
+- Under test-time Gaussian noise it loses its lead quickly: a baseline has the lower mean MAE in 11 of 12 settings.
+- Under MCAR missing values it stays best on Airfoil and Energy at every level; on Concrete only at 10%.
+
+Caveats: baselines are untuned, only clean training with corrupted test data was run, there is no statistical test yet, and only two of the five faults have been run.
