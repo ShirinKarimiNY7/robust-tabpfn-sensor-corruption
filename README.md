@@ -21,7 +21,7 @@ Clean baselines done. Corruption experiments in progress.
 ## Plan
 - Datasets: Concrete Compressive Strength, Energy Efficiency, Airfoil Self-Noise (UCI)
 - Models: Random Forest, gradient boosting, MLP, TabPFN (pinned release)
-- Corruptions: Gaussian noise, missing values, spikes (levels fixed before running experiments)
+- Corruptions: Gaussian noise, missing values (MCAR), censoring (saturation), drift (bias), spikes (levels fixed before running experiments)
 - Metrics: MAE, degradation under corruption, calibration (interval coverage), runtime
 - Evaluation: repeated cross-validation without data leakage
 
