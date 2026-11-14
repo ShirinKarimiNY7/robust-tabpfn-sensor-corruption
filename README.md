@@ -40,6 +40,3 @@ Clean baselines done. Corruption experiments in progress.
 - Baselines are untuned defaults; equal tuning for all models is planned
 - Energy Efficiency is simulated (Ecotect), not real sensor data
 - Small numerical differences across runs or hardware are possible
-
-## Reproducibility
-TODO: Python version, package versions, TabPFN release, random seeds.# robust-tabpfn-sensor-corruption
