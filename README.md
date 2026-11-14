@@ -4,7 +4,7 @@ Course project for Advanced Artificial Intelligence (Fall 2026).
 
 ## Goal
 Study how well a tabular foundation model (TabPFN) holds up when sensor
-measurements are corrupted (noise, missing values, spikes), compared with
+measurements are corrupted (noise, missing values, censoring, drift, spikes), compared with
 Random Forest, gradient boosting and an MLP. Test a simple strategy that
 flags suspicious values and adjusts prediction uncertainty.
 
