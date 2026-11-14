@@ -52,8 +52,8 @@ Clean baselines, test-time noise and missing-value experiments are done. Censori
 
 ## Results so far
 
-- On clean data TabPFN v2 has the lowest mean MAE on all three datasets.
-- Under test-time Gaussian noise it loses its lead quickly: a baseline has the lower mean MAE in 11 of 12 settings.
-- Under MCAR missing values it stays best on Airfoil and Energy at every level; on Concrete only at 10%.
+- On clean data TabPFN v2 has the lowest mean MAE on Airfoil and Concrete (lower in all 10 folds). On Energy a tuned gradient boosting is slightly better (0.26 vs 0.28).
+- Under test-time Gaussian noise TabPFN loses its lead quickly: it has the lowest mean MAE in 1 of 12 settings, and a tuned baseline is significantly better in 11 (paired bootstrap 95% CI over folds). At noise 0.5 it is worse than predicting the training mean on Airfoil and Concrete.
+- Under MCAR missing values it has the lowest mean MAE on Airfoil and Energy at every level, and never on Concrete.
 
-Caveats: baselines are untuned, only clean training with corrupted test data was run, there is no statistical test yet, and only two of the five faults have been run.
+Caveats: TabPFN is used at its defaults while the baselines are tuned; the best baseline is picked per condition after seeing the results; intervals come from 10 overlapping folds; only the clean-training scenario and 2 of 5 faults have been run.
