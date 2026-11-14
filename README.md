@@ -33,6 +33,12 @@ Clean baselines, test-time noise and missing-value experiments are done. Censori
 3. Run the last two cells (package install, then the main cell). It takes about 1 minute on a GPU.
 4. The main cell downloads the three UCI datasets, runs all four models and writes `results_clean.csv`.
 
+### Notebook 02
+
+1. Open `02_corruption.ipynb` in Google Colab and select a GPU runtime.
+2. Run all cells in order: package install, experiment, tables and plots, distinct-value check.
+3. The experiment cell writes `results_corruption.csv`; the plotting cell writes `degradation.png` and `mae_curves.png`.
+
 ## Reproducibility
 - Environment: Google Colab, Python 3.13, GPU runtime
 - Packages: tabpfn 10.0.0, scikit-learn 1.6.1, ucimlrepo 0.0.7, pandas 2.2.3, numpy 2.4.6, torch 2.14.1+cu130
