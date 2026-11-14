@@ -20,6 +20,8 @@ Clean baselines, test-time noise and missing-value experiments are done. Censori
 
 - `02_corruption.ipynb`: clean-train / corrupted-test experiment. Gaussian noise (0.05–0.5 × feature std) and MCAR missing values (10–50% of cells) are applied to the test features only; 5-fold × 2 repeats, seed 0. Writes `results_corruption.csv`, `degradation.png` and `mae_curves.png`. A small last cell counts distinct values per feature.
 
+- `03_tuned.ipynb`: rerun with tuned baselines (30-trial random search, inner 3-fold CV on the clean training fold), TabPFN v2 at defaults, and a predict-the-mean reference. Same folds, faults, levels and seeds as 02. Takes about 85 minutes on Colab and resumes after an interruption. Writes `results_tuned.csv`, `best_params.json`, `stats_tuned.csv` and `mae_curves_tuned.png`.
+
 ## Plan
 - Datasets: Concrete Compressive Strength, Energy Efficiency, Airfoil Self-Noise (UCI)
 - Models: Random Forest, gradient boosting, MLP, TabPFN (pinned release)
