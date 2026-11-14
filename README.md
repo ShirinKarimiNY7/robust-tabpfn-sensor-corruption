@@ -9,7 +9,14 @@ Random Forest, gradient boosting and an MLP. Test a simple strategy that
 flags suspicious values and adjusts prediction uncertainty.
 
 ## Status
-Work in progress.
+Clean baselines done. Corruption experiments in progress.
+
+## Notebooks
+- `01_baselines.ipynb`
+  - Top cells: first exploration on Concrete only (single 5-fold split),
+    including the unshuffled-CV pitfall (MAE 8.14 vs 3.42). Kept as a record, not final results.
+  - Last cell: final clean baselines, 3 datasets, 5x2 repeated CV, GPU.
+    Output saved to `results_clean.csv`.
 
 ## Plan
 - Datasets: Concrete Compressive Strength, Energy Efficiency, Airfoil Self-Noise (UCI)
