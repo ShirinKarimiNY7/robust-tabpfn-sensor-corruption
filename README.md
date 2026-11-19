@@ -9,7 +9,7 @@ Random Forest, gradient boosting and an MLP. Test a simple strategy that
 flags suspicious values and adjusts prediction uncertainty.
 
 ## Status
-Clean baselines, test-time noise and missing-value experiments are done. Censoring, drift and spike injectors are next.
+Clean baselines, test-time noise and missing-value experiments are done, rerun with tuned baselines in 03. Censoring, drift and spike injectors are next.
 
 ## Notebooks
 - `01_baselines.ipynb`
@@ -30,6 +30,9 @@ Clean baselines, test-time noise and missing-value experiments are done. Censori
 - Evaluation: repeated cross-validation without data leakage
 
 ## How to run
+
+### Notebook 01
+
 1. Open `01_baselines.ipynb` in Google Colab.
 2. Runtime > Change runtime type > select a GPU.
 3. Run the last two cells (package install, then the main cell). It takes about 1 minute on a GPU.
