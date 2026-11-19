@@ -29,9 +29,9 @@ No feature engineering. Targets are never corrupted.
 - Random Forest, HistGradientBoosting, MLP (standardised inputs, `TransformedTargetRegressor`), TabPFN v2 pinned with `ModelVersion.V2`. **Frozen.**
 - Baselines fill missing values with the training median, fitted on the training fold. **Frozen.**
 - Reference: predict the training mean (`DummyRegressor`). Every MAE table shows it. **Frozen.**
-- **Tuning (open, frozen before the rerun).** Each baseline gets a random search of 30 trials with an inner 3-fold CV inside the training fold, with the same search space in every run. TabPFN uses its defaults, since needing no tuning is part of its design; this is an asymmetry and is stated in the report.
+- **Tuning (scenario A frozen and run in 03_tuned.ipynb; scenario B open).** Each baseline gets a random search of 30 trials with an inner 3-fold CV inside the training fold, with the same search space in every run. TabPFN uses its defaults, since needing no tuning is part of its design; this is an asymmetry and is stated in the report.
   - Scenario A: hyperparameters are chosen once per outer fold on the clean training fold and reused for every corruption condition.
-  - Scenario B: hyperparameters are chosen on the corrupted training fold, so no clean data is used anywhere.
+  - Scenario B: hyperparameters are chosen on the corrupted training fold, so no clean data is used anywhere. The B tuning budget is open: tuning at every level would take about 23 hours on Colab, so a cheaper design (fewer trials or one tuning level per fault) is fixed here before any B run.
 
 ## 4. Evaluation (frozen)
 
