@@ -46,7 +46,7 @@ Clean baselines, test-time noise and missing-value experiments are done. Censori
 1. Open `03_tuned.ipynb` in Google Colab and select a GPU runtime.
 2. Run all cells in order: package install, tuned experiment, analysis.
 3. The experiment cell writes `results_tuned.csv` and `best_params.json`; the analysis cell writes `stats_tuned.csv` and `mae_curves_tuned.png`.
-4. It took about 83 minutes on a Colab GPU, mostly for tuning. If the session stops, run the experiment cell again; it continues from the saved folds.
+4. It takes about 85 minutes on a Colab GPU, mostly for tuning. If the session stops, run the experiment cell again; it continues from the saved folds.
 
 ## Reproducibility
 - Environment: Google Colab, Python 3.13, GPU runtime
