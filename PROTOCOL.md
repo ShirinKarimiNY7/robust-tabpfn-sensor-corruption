@@ -75,7 +75,8 @@ Google Colab, Python 3.13, GPU runtime; package versions are listed in the READM
 ## 9. Known limitations (current)
 
 - TabPFN uses its defaults while the baselines are tuned.
-- Only scenario A has been run, with noise and missing value
+- Only scenario A has been run, with noise and missing values.
 - Energy Efficiency is simulated.
 - Noise is added to every feature, including features that take only a few distinct values.
 - The cause of TabPFN's weakness under noise is unknown.
+- Intervals come from 10 overlapping folds, so they are approximate; the best baseline is picked per condition after seeing the results.
