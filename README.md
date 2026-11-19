@@ -41,13 +41,21 @@ Clean baselines, test-time noise and missing-value experiments are done. Censori
 2. Run all cells in order: package install, experiment, tables and plots, distinct-value check.
 3. The experiment cell writes `results_corruption.csv`; the plotting cell writes `degradation.png` and `mae_curves.png`.
 
+### Notebook 03
+
+1. Open `03_tuned.ipynb` in Google Colab and select a GPU runtime.
+2. Run all cells in order: package install, tuned experiment, analysis.
+3. The experiment cell writes `results_tuned.csv` and `best_params.json`; the analysis cell writes `stats_tuned.csv` and `mae_curves_tuned.png`.
+4. It took about 83 minutes on a Colab GPU, mostly for tuning. If the session stops, run the experiment cell again; it continues from the saved folds.
+
 ## Reproducibility
 - Environment: Google Colab, Python 3.13, GPU runtime
 - Packages: tabpfn 10.0.0, scikit-learn 1.6.1, ucimlrepo 0.0.7, pandas 2.2.3, numpy 2.4.6, torch 2.14.1+cu130
 - TabPFN is pinned to the v2 weights (`ModelVersion.V2`)
 - Seeds: `RepeatedKFold(n_splits=5, n_repeats=2, random_state=0)`; all models use `random_state=0`
 - Data: UCI Concrete (id 165), Energy Efficiency (id 242, target Y1), Airfoil Self-Noise (id 291), all CC BY 4.0
-- Baselines are tuned (30-trial random search); TabPFN uses its defaults. Notebooks 01 and 02 used untuned baselines and are kept as a record- Energy Efficiency is simulated (Ecotect), not real sensor data
+- Baselines are tuned (30-trial random search); TabPFN uses its defaults. Notebooks 01 and 02 used untuned baselines and are kept as a record
+- Energy Efficiency is simulated (Ecotect), not real sensor data
 - Small numerical differences across runs or hardware are possible
 - Corruption is seeded per dataset, fold, fault and level, so every model sees the same corrupted test set
 
