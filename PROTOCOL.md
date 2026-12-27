@@ -80,11 +80,14 @@ Decided before the first run (changes to the draft):
 
 Google Colab, Python 3.13, GPU runtime; package versions are listed in the README. All results are written by the notebooks to CSV files and never edited by hand. AI assistance in writing code and text is disclosed in the report.
 
-## 9. Known limitations (current)
+## 9. Known limitations (final)
 
-- TabPFN uses its defaults while the baselines are tuned.
-- Only scenario A has been run, with noise and missing values.
-- Energy Efficiency is simulated.
-- Noise is added to every feature, including features that take only a few distinct values.
+- Three small datasets; Energy Efficiency is simulated, not measured.
+- Only scenario A was run (clean training data, corrupted test features). Scenario B is future work.
+- The faults are synthetic. Noise is added to every feature, including features that take only a few distinct values.
+- TabPFN runs at its defaults while the baselines are tuned.
+- Folds share training data, so the bootstrap intervals and win counts are approximate.
+- The detector is a simple per-feature rule. It cannot see censoring or small drifts, and its range check also flags rare real extremes (TabPFN's clean MAE rose by 21% on Airfoil).
+- Calibration (prediction intervals after masking) was not run.
+- TabPFN on a GPU is not exactly repeatable: its clean MAE in notebook 04 differs from notebook 03 by at most 0.033 in one fold.
 - The cause of TabPFN's weakness under noise is unknown.
-- Intervals come from 10 overlapping folds, so they are approximate; the best baseline is picked per condition after seeing the results.
