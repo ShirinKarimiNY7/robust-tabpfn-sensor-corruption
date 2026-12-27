@@ -85,10 +85,12 @@ Files: `04_faults_and_masking.ipynb`, `results_04.csv`, `detection_04.csv`, `h1_
 - Small numerical differences across runs or hardware are possible
 - Corruption is seeded per dataset, fold, fault and level, so every model sees the same corrupted test set
 
-## Results so far
+## Results
 
 - On clean data TabPFN v2 has the lowest mean MAE on Airfoil and Concrete (lower in all 10 folds). On Energy a tuned gradient boosting is slightly better (0.26 vs 0.28).
 - Under test-time Gaussian noise TabPFN loses its lead quickly: it has the lowest mean MAE in 1 of 12 settings, and a tuned baseline is significantly better in 11 (paired bootstrap 95% CI over folds). At noise 0.5 it is worse than predicting the training mean on Airfoil and Concrete.
 - Under MCAR missing values it has the lowest mean MAE on Airfoil and Energy at every level, and never on Concrete.
+- Drift is the worst fault for every model; TabPFN loses to the best tuned baseline in 8 of 9 drift settings.
+- Masking the cells flagged by a simple detector cuts TabPFN's MAE on spikes by 26% to 36% (H1 supported). On censoring the detector flags nothing (H1 not supported). Details are in the Notebook 04 section.
 
-Caveats: TabPFN is used at its defaults while the baselines are tuned; the best baseline is picked per condition after seeing the results; intervals come from 10 overlapping folds; only the clean-training scenario and 2 of 5 faults have been run.
+Caveats: TabPFN is used at its defaults while the baselines are tuned; the best baseline is picked per condition after seeing the results; intervals come from 10 overlapping folds; only the clean-training scenario (A) was run, and calibration was not run.
