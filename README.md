@@ -51,6 +51,29 @@ Clean baselines, test-time noise and missing-value experiments are done, rerun w
 3. The experiment cell writes `results_tuned.csv` and `best_params.json`; the analysis cell writes `stats_tuned.csv` and `mae_curves_tuned.png`.
 4. It takes about 85 minutes on a Colab GPU, mostly for tuning. If the session stops, run the experiment cell again; it continues from the saved folds.
 
+## Notebook 04: censoring, drift, spikes and the masking test (H1)
+
+Run on 27 Dec 2026 on a Colab GPU runtime (7.9 minutes). Scenario A only: models trained on clean data, test features corrupted. Same folds and tuned hyperparameters as notebook 03 (no retuning). Rules: `PROTOCOL.md` sections 6 and 7; section 7 was committed before the run.
+
+**H1 result: supported for spikes, not supported for censoring.**
+
+| Fault | Dataset | TabPFN MAE, raw | TabPFN MAE, mask | Reduction (95% CI) | Mask wins | H1 |
+|---|---|---|---|---|---|---|
+| Spikes | Concrete | 4.07 | 3.00 | 26.3% (23.7 to 28.9) | 10 of 10 | passes |
+| Spikes | Energy Y1 | 0.86 | 0.55 | 36.2% (31.2 to 40.7) | 10 of 10 | passes |
+| Spikes | Airfoil | 1.70 | 1.12 | 33.7% (28.7 to 38.8) | 10 of 10 | passes |
+| Censoring | all three | unchanged | unchanged | 0% (the detector flags no cell) | 0 of 10 | fails |
+
+MAE averaged over the three levels of each fault.
+
+- Without masking, drift is the worst fault for every model; TabPFN loses to the best tuned baseline in 8 of 9 drift settings.
+- With the same mask for every model, TabPFN is the best model under spikes (significant in 7 of 9 settings).
+- On censoring, even an oracle mask makes TabPFN 78% to 157% worse: a clipped value is still close to the true value.
+- False flags on clean data are rare (0.3% of cells or less) but cost TabPFN 4.5% on Concrete and 21% on Airfoil.
+- Check against notebook 03: the baselines' clean MAEs match exactly; TabPFN differs by at most 0.033 in one fold (GPU arithmetic is not exactly repeatable).
+
+Files: `04_faults_and_masking.ipynb`, `results_04.csv`, `detection_04.csv`, `h1_results.csv`, `stats_04.csv`, `mae_curves_04.png`.
+
 ## Reproducibility
 - Environment: Google Colab, Python 3.13, GPU runtime
 - Packages: tabpfn 10.0.0, scikit-learn 1.6.1, ucimlrepo 0.0.7, pandas 2.2.3, numpy 2.4.6, torch 2.14.1+cu130
