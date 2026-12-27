@@ -60,13 +60,21 @@ Let σ_j be the standard deviation of feature j on the clean training fold.
 
 Seeding: `np.random.default_rng([dataset_index, fold, fault_index, level_index])`, where `fault_index` is the position in the `FAULTS` dictionary. New faults are appended after noise and missing, in the order censoring, drift, spikes, so the results already produced do not change.
 
-## 7. Strategy and ablation (open, frozen before the mask runs)
+## 7. Strategy and ablation (frozen 2026-12-27, before the first mask run)
 
-1. Flag suspicious cells with a robust z-score from the training median and MAD, plus a range check. The thresholds are chosen on training folds only, never on test folds.
-2. Mask flagged cells as NaN. TabPFN reads NaN natively.
-3. Calibrate: split conformal intervals, Mondrian bins by the number of masked features.
-4. Variants compared: raw, mask only, calibration only, mask + calibration, oracle mask (upper bound).
-5. Baselines get the same imputation plus a missing-value indicator, so the comparison stays fair.
+Run in `04_faults_and_masking.ipynb`, scenario A only, with the baseline hyperparameters from `best_params.json` (no retuning).
+
+1. **Detector.** Fitted per outer fold on the clean training features only; labels and test folds are never used. For each feature j: median m_j and scale s_j = 1.4826 · MAD_j (if zero: IQR / 1.349, then the standard deviation). Score z = |x − m_j| / s_j. Threshold t_j = max(3.5, 99th percentile of z on the training fold), so at most about 1% of clean training values of a feature would be flagged. A cell is flagged if z > t_j or if it lies outside the training range widened by 10% on each side.
+2. **Masking.** Flagged cells are set to NaN. TabPFN reads NaN natively; the baselines fill them with the training median (their frozen imputer).
+3. **Variants.** raw (corrupted values unchanged), mask (detector), oracle mask (exactly the corrupted cells; an upper bound, not part of H1). No oracle for drift, because drift changes every cell. The clean test fold is also run with the detector, to measure the cost of false flags.
+4. **Detection quality** per condition: precision, recall and false-flag rate against the truly corrupted cells.
+5. **H1 test** exactly as in section 1, on spikes and censoring: TabPFN MAE averaged over the three levels, reduction = 100 · (1 − MAE_mask / MAE_raw), paired bootstrap 95% CI over folds, and mask wins out of 10.
+
+Decided before the first run (changes to the draft):
+- Calibration (split conformal) and its variants are not run in this project; they are future work.
+- Scenario B is not run; future work.
+- The missing-value indicator for the baselines is dropped: training folds are clean, so the indicator would be constant in training and carry no information.
+- Censoring is expected to be hard to detect, because clipped values stay inside the normal range. H1 for censoring is still tested as frozen.
 
 ## 8. Reproducibility
 
