@@ -2,6 +2,8 @@
 
 Draft v1, 2026-11-14.
 
+Note (2026-12-28): sections 1 to 9 are kept as they were frozen. Sections 7 and 9 describe the scope at the time of the masking study (notebook 04); prediction intervals were added later, in sections 10C and 12. H1 is unchanged. Section 11 lists later clarifications and corrections.
+
 **Frozen** items do not change after the first run that uses them. **Open** items are decided and committed before the experiment that needs them; the commit date is the record. Anything changed later is reported as exploratory.
 
 ## 1. Question and hypothesis
@@ -116,6 +118,8 @@ Run in `05_supplementary.ipynb`. These experiments do not change H1 or the resul
 - Drift is a constant offset per feature, not a change over time.
 - "Significant" in the README and the report only means that the paired bootstrap 95% interval of the difference excludes zero. These intervals are descriptive: the folds overlap, the best baseline is chosen after seeing the results, and there is no correction for multiple comparisons.
 - Resuming notebook 05 after a stop before part D fails, because `run05/group_05.csv` is still empty. Delete that file before resuming. The published run was not interrupted. Notebook 06 does not have this problem.
+- Section 9 says that the range check flags rare real extremes. A later check of the two detector rules, which reproduces the per-fold counts of `detection_04.csv`, shows that on clean row splits all flags (39 on Concrete, 46 on Airfoil) come from the z-score rule and none from the range check. On unseen Energy designs (notebook 05 part D) all 320 clean flags come from the range check.
+- Notebook 06's resume check compares the (model, condition, calibration) keys of the subgroup table, not each group row. The published `run06` files were checked directly: 72 subgroup rows per fold, no duplicate keys, group sizes that add up to the test-fold size, and size-weighted subgroup coverage equal to the overall coverage.
 
 ## 12. Isolated calibration check (frozen 2026-12-28, before notebook 06)
 
