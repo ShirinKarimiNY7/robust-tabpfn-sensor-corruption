@@ -91,3 +91,26 @@ Google Colab, Python 3.13, GPU runtime; package versions are listed in the READM
 - Calibration (prediction intervals after masking) was not run.
 - TabPFN on a GPU is not exactly repeatable: its clean MAE in notebook 04 differs from notebook 03 by at most 0.033 in one fold.
 - The cause of TabPFN's weakness under noise is unknown.
+
+## 10. Supplementary experiments (frozen 2026-12-28, before notebook 05)
+
+Run in `05_supplementary.ipynb`. These experiments do not change H1 or the results of notebooks 03 and 04. No new hypothesis is tested; the results are reported descriptively.
+
+- **Folds, seeds, conditions.** The same 10 row folds and seed rule as notebooks 03 and 04, so the corrupted test sets are identical. Conditions: clean, noise 0.1, missing 0.2, spikes 0.02 raw, and spikes 0.02 masked with the section 7 detector.
+- **A. Equal tuning budget.** Every model, TabPFN included, gets the same 4 preset configurations, chosen by inner 3-fold CV (KFold, shuffle, random_state 0) on the clean training fold, scored by MAE; ties go to the first configuration.
+  - TabPFN v2: n_estimators 2, 4, 8 (default) or 16.
+  - Random Forest: 200 trees; min_samples_leaf 1 or 3, max_features 0.6 or 1.0.
+  - HistGradientBoosting: 200 iterations; learning rate 0.05 or 0.1, max_leaf_nodes 15 or 31.
+  - MLP: hidden layers (64) or (64, 64), alpha 1e-4 or 1e-3; same pipeline as notebook 03.
+  - TabPFN is compared with the best baseline by mean MAE, with a paired bootstrap 95% CI over folds and win counts.
+- **B. Runtime.** Wall-clock time of the inner search, the final fit and the prediction of the clean test fold, per model and fold. TabPFN runs on the GPU and the other models on the CPU, so the times are not a controlled hardware comparison.
+- **C. Calibration.** Split-conformal 90% intervals. In each training fold, 20% of the rows (seed [dataset, fold, 99]) are held out for calibration and the chosen configuration is refit on the other 80%. Interval = prediction ± q, where q is the ceil(0.9 (n + 1))-th smallest absolute calibration residual. Two calibrations: clean calibration rows, and calibration rows with the same fault drawn independently ("matched"). For the mask variant the detector is fitted on the 80% part. Metrics: coverage, width and interval score (width + 20 × distance outside the interval).
+- **D. Unseen designs.** Energy Efficiency only. Groups = building shape (the 12 values of relative compactness, X1). GroupKFold with 4 folds; the inner CV of part A is grouped too (GroupKFold with 3 folds). Conditions: clean, spikes 0.02 raw and masked. The detector's false flags on clean test rows are counted.
+
+## 11. Clarifications (2026-12-28)
+
+- The first version of this protocol was committed after the noise and missing-value runs of notebook 02, so those runs were not pre-registered. Section 7 was committed before notebook 04 was run.
+- The "oracle mask" of section 7 is a location oracle: it masks exactly the corrupted cells. It is a diagnostic, not an upper bound on accuracy; on censoring it made TabPFN worse.
+- For drift every cell is corrupted, so the detector's false-flag rate is not defined. `detection_04.csv` stores 0 for it; read it as "not defined".
+- Notebook 04 ran with tabpfn 10.5.0. Notebook 03 did not log its tabpfn version.
+- Drift is a constant offset per feature, not a change over time.
