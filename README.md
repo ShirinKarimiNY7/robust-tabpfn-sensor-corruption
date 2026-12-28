@@ -66,7 +66,7 @@ Run on 27 Dec 2026 on a Colab GPU runtime (7.9 minutes). Scenario A only: models
 
 MAE averaged over the three levels of each fault.
 
-- Without masking, drift is the worst fault for every model; TabPFN loses to the best tuned baseline in 8 of 9 drift settings.
+- Without masking, drift is the worst fault for every model; TabPFN has a higher mean MAE than the best tuned baseline in all 9 drift settings (significantly in 8)
 - With the same mask for every model, TabPFN is the best model under spikes (significant in 7 of 9 settings).
 - On censoring, even an oracle mask makes TabPFN 78% to 157% worse: a clipped value is still close to the true value.
 - False flags on clean data are rare (0.3% of cells or less) but cost TabPFN 4.5% on Concrete and 21% on Airfoil.
@@ -90,7 +90,7 @@ Files: `04_faults_and_masking.ipynb`, `results_04.csv`, `detection_04.csv`, `h1_
 - On clean data TabPFN v2 has the lowest mean MAE on Airfoil and Concrete (lower in all 10 folds). On Energy a tuned gradient boosting is slightly better (0.26 vs 0.28).
 - Under test-time Gaussian noise TabPFN loses its lead quickly: it has the lowest mean MAE in 1 of 12 settings, and a tuned baseline is significantly better in 11 (paired bootstrap 95% CI over folds). At noise 0.5 it is worse than predicting the training mean on Airfoil and Concrete.
 - Under MCAR missing values it has the lowest mean MAE on Airfoil and Energy at every level, and never on Concrete.
-- Drift is the worst fault for every model; TabPFN loses to the best tuned baseline in 8 of 9 drift settings.
+- Drift is the worst fault for every model; TabPFN has a higher mean MAE than the best tuned baseline in all 9 drift settings (significantly in 8)
 - Masking the cells flagged by a simple detector cuts TabPFN's MAE on spikes by 26% to 36% (H1 supported). On censoring the detector flags nothing (H1 not supported). Details are in the Notebook 04 section.
 
 Caveats: TabPFN is used at its defaults while the baselines are tuned; the best baseline is picked per condition after seeing the results; intervals come from 10 overlapping folds; only the clean-training scenario (A) was run, and calibration was not run.
