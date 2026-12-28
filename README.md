@@ -22,6 +22,10 @@ All experiments are done (notebooks 01 to 05). The main findings are in the Resu
 
 - `03_tuned.ipynb`: rerun with tuned baselines (30-trial random search, inner 3-fold CV on the clean training fold), TabPFN v2 at defaults, and a predict-the-mean reference. Same folds, faults, levels and seeds as 02. Takes about 85 minutes on Colab and resumes after an interruption. Writes `results_tuned.csv`, `best_params.json`, `stats_tuned.csv` and `mae_curves_tuned.png`.
 
+- `04_faults_and_masking.ipynb`: censoring, drift and spikes, and the detect-and-mask test of hypothesis H1. Details in the Notebook 04 section below.
+
+- `05_supplementary.ipynb`: the same tuning budget for every model, runtime, 90% prediction intervals, and a test on unseen building designs. Details in the Notebook 05 section below.
+
 ## Plan
 - Datasets: Concrete Compressive Strength, Energy Efficiency, Airfoil Self-Noise (UCI)
 - Models: Random Forest, gradient boosting, MLP, TabPFN (pinned release)
@@ -49,9 +53,21 @@ All experiments are done (notebooks 01 to 05). The main findings are in the Resu
 1. Open `03_tuned.ipynb` in Google Colab and select a GPU runtime.
 2. Run all cells in order: package install, tuned experiment, analysis.
 3. The experiment cell writes `results_tuned.csv` and `best_params.json`; the analysis cell writes `stats_tuned.csv` and `mae_curves_tuned.png`.
-4. - `04_faults_and_masking.ipynb`: censoring, drift and spikes, and the detect-and-mask test of hypothesis H1. Details in the Notebook 04 section below.
-- `05_supplementary.ipynb`: the same tuning budget for every model, runtime, 90% prediction intervals, and a test on unseen building designs. Details in the Notebook 05 section below.
-5. It takes about 85 minutes on a Colab GPU, mostly for tuning. If the session stops, run the experiment cell again; it continues from the saved folds.
+4. It takes about 85 minutes on a Colab GPU, mostly for tuning. If the session stops, run the experiment cell again; it continues from the saved folds.
+
+### Notebook 04
+
+1. Open `04_faults_and_masking.ipynb` in Google Colab and select a GPU runtime.
+2. Run all cells in order: package install (it also downloads `best_params.json` and `results_tuned.csv` from this repository), experiment, analysis, download.
+3. The experiment cell writes `results_04.csv` and `detection_04.csv`; the analysis cell writes `h1_results.csv`, `stats_04.csv` and `mae_curves_04.png`.
+4. It takes about 8 minutes on a Colab GPU. If the session stops, run the experiment cell again; it skips the finished dataset/fold pairs.
+
+### Notebook 05
+
+1. Open `05_supplementary.ipynb` in Google Colab and select a GPU runtime.
+2. Run all cells in order: package install (it also downloads `results_04.csv` for a consistency check), experiment, analysis, download.
+3. The experiment cell writes the six files in `run05/`; the analysis cell writes `budget_stats_05.csv`, `runtime_summary_05.csv`, `calib_summary_05.csv`, `group_summary_05.csv` and `calibration_05.png`.
+4. It takes about 22 minutes on a Colab T4 GPU. If the session stops, run the experiment cell again; it skips the finished dataset/fold pairs.
 
 ## Notebook 04: censoring, drift, spikes and the masking test (H1)
 
@@ -68,7 +84,7 @@ Run on 27 Dec 2026 on a Colab GPU runtime (7.9 minutes). Scenario A only: models
 
 MAE averaged over the three levels of each fault.
 
-- Without masking, drift is the worst fault for every model; TabPFN has a higher mean MAE than the best tuned baseline in all 9 drift settings (significantly in 8)
+- Without masking, drift is the worst fault for every model; TabPFN has a higher mean MAE than the best tuned baseline in all 9 drift settings (significantly in 8).
 - With the same mask for every model, TabPFN is the best model under spikes (significant in 7 of 9 settings).
 - On censoring, even a location-oracle mask (masking exactly the clipped cells) makes TabPFN 78% to 157% worse: a clipped value is still close to the true value.
 - False flags on clean data are rare (0.3% of cells or less) but cost TabPFN 4.5% on Concrete and 21% on Airfoil.
@@ -93,7 +109,7 @@ Files: `05_supplementary.ipynb`, `run05/` (`results_05.csv`, `inner_05.csv`, `ru
 - TabPFN is pinned to the v2 weights (`ModelVersion.V2`)
 - Seeds: `RepeatedKFold(n_splits=5, n_repeats=2, random_state=0)`; all models use `random_state=0`
 - Data: UCI Concrete (id 165), Energy Efficiency (id 242, target Y1), Airfoil Self-Noise (id 291), all CC BY 4.0
-- Baselines are tuned (30-trial random search); TabPFN uses its defaults. Notebooks 01 and 02 used untuned baselines and are kept as a record
+- In notebooks 03 and 04 the baselines are tuned (30-trial random search) and TabPFN uses its defaults; notebook 05 gives every model, TabPFN included, the same budget of 4 configurations. Notebooks 01 and 02 used untuned baselines and are kept as a record
 - Energy Efficiency is simulated (Ecotect), not real sensor data
 - Small numerical differences across runs or hardware are possible
 - Corruption is seeded per dataset, fold, fault and level, so every model sees the same corrupted test set
@@ -103,8 +119,8 @@ Files: `05_supplementary.ipynb`, `run05/` (`results_05.csv`, `inner_05.csv`, `ru
 - On clean data TabPFN v2 has the lowest mean MAE on Airfoil and Concrete (lower in all 10 folds). On Energy a tuned gradient boosting is slightly better (0.26 vs 0.28).
 - Under test-time Gaussian noise TabPFN loses its lead quickly: it has the lowest mean MAE in 1 of 12 settings, and a tuned baseline is significantly better in 11 (paired bootstrap 95% CI over folds). At noise 0.5 it is worse than predicting the training mean on Airfoil and Concrete.
 - Under MCAR missing values it has the lowest mean MAE on Airfoil and Energy at every level, and never on Concrete.
-- Drift is the worst fault for every model; TabPFN has a higher mean MAE than the best tuned baseline in all 9 drift settings (significantly in 8)
+- Drift is the worst fault for every model; TabPFN has a higher mean MAE than the best tuned baseline in all 9 drift settings (significantly in 8).
 - Masking the cells flagged by a simple detector cuts TabPFN's MAE on spikes by 26% to 36% (H1 supported). On censoring the detector flags nothing (H1 not supported). Details are in the Notebook 04 section.
 - With the same tuning budget for every model (notebook 05), TabPFN is still the most accurate on clean data and still loses under noise. Prediction intervals calibrated on clean data cover too few test points under faults; calibrating on data with the same fault brings coverage back to about 90%. On unseen building designs the detector flags many clean cells and masking makes TabPFN worse. Details are in the Notebook 05 section.
 
-Caveats: TabPFN is used at its defaults while the baselines are tuned; the best baseline is picked per condition after seeing the results; intervals come from 10 overlapping folds; only the clean-training scenario (A) was run, and the unseen-design test covers only Energy.
+Caveats: in notebooks 03 and 04 TabPFN is used at its defaults while the baselines are tuned (notebook 05 repeats five key conditions with an equal budget); the best baseline is picked per condition after seeing the results; intervals come from 10 overlapping folds; only the clean-training scenario (A) was run, and the unseen-design test covers only Energy.
