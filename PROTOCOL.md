@@ -114,3 +114,14 @@ Run in `05_supplementary.ipynb`. These experiments do not change H1 or the resul
 - For drift every cell is corrupted, so the detector's false-flag rate is not defined. `detection_04.csv` stores 0 for it; read it as "not defined".
 - Notebook 04 ran with tabpfn 10.5.0. Notebook 03 did not log its tabpfn version.
 - Drift is a constant offset per feature, not a change over time.
+- "Significant" in the README and the report only means that the paired bootstrap 95% interval of the difference excludes zero. These intervals are descriptive: the folds overlap, the best baseline is chosen after seeing the results, and there is no correction for multiple comparisons.
+- Resuming notebook 05 after a stop before part D fails, because `run05/group_05.csv` is still empty. Delete that file before resuming. The published run was not interrupted. Notebook 06 does not have this problem.
+
+## 12. Isolated calibration check (frozen 2026-12-28, before notebook 06)
+
+Run in `06_isolated_calibration.ipynb`. This check is post hoc: the problem below was found in a review after the notebook 05 results were known. It does not change H1 or any result of notebooks 01 to 05.
+
+- **Problem.** In section 10C the configuration is chosen by inner CV on the whole training fold, and that fold includes the 20% calibration rows. Split-conformal coverage is only guaranteed when the model, including the choice of its configuration, does not depend on the calibration labels.
+- **Change.** The configuration is chosen by inner 3-fold CV (KFold, shuffle, random_state 0) on the 80% fit part only, and the model is fitted on that part. The calibration labels are used only to compute the interval radius. Nothing else changes from section 10C: the folds, the calibration split (seed [dataset, fold, 99]), the corrupted test and calibration inputs, the detector fitted on the fit part, the 4 configurations per model, the clean and matched calibrations, and the metrics. The corruption scale stays the feature standard deviation of the whole training fold, as in notebooks 02 to 05, so the test inputs are identical to notebook 05. The scale uses features only, never labels.
+- **Exploratory interval.** For missing 0.2 and spikes 0.02 masked, a count-scaled interval: the matched calibration residuals are divided by (1 + the number of empty cells in the row), and the 90% radius is multiplied by (1 + the number of empty cells) of each test row. It does not need to know which cells are faulty, but it still uses calibration rows with the same fault. All its results are reported, including where it does worse.
+- **Reported.** Mean coverage, width, interval score and MAE per dataset, model, condition and calibration over the 10 folds; coverage on test rows with and without empty cells; how many configuration choices differ from notebook 05; and the change in mean coverage relative to notebook 05. Where the choice does not change, the results must equal notebook 05.
