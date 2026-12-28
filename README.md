@@ -49,7 +49,9 @@ All experiments are done (notebooks 01 to 05). The main findings are in the Resu
 1. Open `03_tuned.ipynb` in Google Colab and select a GPU runtime.
 2. Run all cells in order: package install, tuned experiment, analysis.
 3. The experiment cell writes `results_tuned.csv` and `best_params.json`; the analysis cell writes `stats_tuned.csv` and `mae_curves_tuned.png`.
-4. It takes about 85 minutes on a Colab GPU, mostly for tuning. If the session stops, run the experiment cell again; it continues from the saved folds.
+4. - `04_faults_and_masking.ipynb`: censoring, drift and spikes, and the detect-and-mask test of hypothesis H1. Details in the Notebook 04 section below.
+- `05_supplementary.ipynb`: the same tuning budget for every model, runtime, 90% prediction intervals, and a test on unseen building designs. Details in the Notebook 05 section below.
+5. It takes about 85 minutes on a Colab GPU, mostly for tuning. If the session stops, run the experiment cell again; it continues from the saved folds.
 
 ## Notebook 04: censoring, drift, spikes and the masking test (H1)
 
@@ -103,5 +105,6 @@ Files: `05_supplementary.ipynb`, `run05/` (`results_05.csv`, `inner_05.csv`, `ru
 - Under MCAR missing values it has the lowest mean MAE on Airfoil and Energy at every level, and never on Concrete.
 - Drift is the worst fault for every model; TabPFN has a higher mean MAE than the best tuned baseline in all 9 drift settings (significantly in 8)
 - Masking the cells flagged by a simple detector cuts TabPFN's MAE on spikes by 26% to 36% (H1 supported). On censoring the detector flags nothing (H1 not supported). Details are in the Notebook 04 section.
+- With the same tuning budget for every model (notebook 05), TabPFN is still the most accurate on clean data and still loses under noise. Prediction intervals calibrated on clean data cover too few test points under faults; calibrating on data with the same fault brings coverage back to about 90%. On unseen building designs the detector flags many clean cells and masking makes TabPFN worse. Details are in the Notebook 05 section.
 
 Caveats: TabPFN is used at its defaults while the baselines are tuned; the best baseline is picked per condition after seeing the results; intervals come from 10 overlapping folds; only the clean-training scenario (A) was run, and the unseen-design test covers only Energy.
