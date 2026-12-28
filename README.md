@@ -74,9 +74,20 @@ MAE averaged over the three levels of each fault.
 
 Files: `04_faults_and_masking.ipynb`, `results_04.csv`, `detection_04.csv`, `h1_results.csv`, `stats_04.csv`, `mae_curves_04.png`.
 
+## Notebook 05: supplementary experiments
+
+Run on 28 Dec 2026 on Colab (Tesla T4, 22 minutes; python 3.13.18, scikit-learn 1.6.1, tabpfn 10.5.0, torch 2.14.1+cu130). Rules: `PROTOCOL.md` section 10. These experiments are supplementary; they do not change H1. Same folds and corrupted test sets as notebooks 03 and 04.
+
+- **Equal tuning budget** (the same 4 preset configurations and inner 3-fold CV for every model, TabPFN included): TabPFN has the lowest clean MAE on all three datasets (10, 9 and 10 fold wins) and still loses every noisy fold (noise 0.1σ: 0 of 30). The clean ranking on Energy depends on the budget: with the 30-trial search of notebook 03, HistGB was slightly better.
+- **Runtime** (medians over 30 folds; TabPFN on the GPU, the others on the CPU): prediction takes 2.7 ms per row for TabPFN, 0.36 for Random Forest, 0.04 for HistGB and 0.01 for the MLP; the inner search takes 6.3 s for TabPFN and 3.2 to 9.4 s for the baselines.
+- **Calibration** (split-conformal 90% intervals): on clean data every model covers 90 to 92%. Calibrated on clean rows, coverage falls under faults, TabPFN's most under noise (35 to 64%). Calibrated on rows with the same fault, every model covers 89 to 93%.
+- **Unseen designs** (Energy, grouped by the 12 building shapes): every error grows 9 to 22 times; the detector flags 5.2% of valid clean cells, and masking raises TabPFN's spike error from 3.85 to 5.04 kWh/m².
+
+Files: `05_supplementary.ipynb`, `run05/` (`results_05.csv`, `inner_05.csv`, `runtime_05.csv`, `calib_05.csv`, `group_05.csv`, `env_05.json`), `budget_stats_05.csv`, `runtime_summary_05.csv`, `calib_summary_05.csv`, `group_summary_05.csv`, `calibration_05.png`.
+
 ## Reproducibility
 - Environment: Google Colab, Python 3.13, GPU runtime
-- Packages: tabpfn 10.0.0, scikit-learn 1.6.1, ucimlrepo 0.0.7, pandas 2.2.3, numpy 2.4.6, torch 2.14.1+cu130
+- Packages: tabpfn 10.5.0 (notebooks 04 and 05; notebook 03 did not log its version), scikit-learn 1.6.1, ucimlrepo 0.0.7, pandas 2.2.3, numpy 2.4.6, torch 2.14.1+cu130
 - TabPFN is pinned to the v2 weights (`ModelVersion.V2`)
 - Seeds: `RepeatedKFold(n_splits=5, n_repeats=2, random_state=0)`; all models use `random_state=0`
 - Data: UCI Concrete (id 165), Energy Efficiency (id 242, target Y1), Airfoil Self-Noise (id 291), all CC BY 4.0
@@ -93,4 +104,4 @@ Files: `04_faults_and_masking.ipynb`, `results_04.csv`, `detection_04.csv`, `h1_
 - Drift is the worst fault for every model; TabPFN has a higher mean MAE than the best tuned baseline in all 9 drift settings (significantly in 8)
 - Masking the cells flagged by a simple detector cuts TabPFN's MAE on spikes by 26% to 36% (H1 supported). On censoring the detector flags nothing (H1 not supported). Details are in the Notebook 04 section.
 
-Caveats: TabPFN is used at its defaults while the baselines are tuned; the best baseline is picked per condition after seeing the results; intervals come from 10 overlapping folds; only the clean-training scenario (A) was run, and calibration was not run.
+Caveats: TabPFN is used at its defaults while the baselines are tuned; the best baseline is picked per condition after seeing the results; intervals come from 10 overlapping folds; only the clean-training scenario (A) was run, and the unseen-design test covers only Energy.
