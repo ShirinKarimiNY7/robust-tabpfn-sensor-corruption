@@ -9,7 +9,7 @@ Random Forest, gradient boosting and an MLP. Test a simple strategy that
 flags suspicious values and adjusts prediction uncertainty.
 
 ## Status
-Clean baselines, test-time noise and missing-value experiments are done, rerun with tuned baselines in 03. Censoring, drift and spike injectors are next.
+All experiments are done (notebooks 01 to 05). The main findings are in the Results section.
 
 ## Notebooks
 - `01_baselines.ipynb`
@@ -68,7 +68,7 @@ MAE averaged over the three levels of each fault.
 
 - Without masking, drift is the worst fault for every model; TabPFN has a higher mean MAE than the best tuned baseline in all 9 drift settings (significantly in 8)
 - With the same mask for every model, TabPFN is the best model under spikes (significant in 7 of 9 settings).
-- On censoring, even an oracle mask makes TabPFN 78% to 157% worse: a clipped value is still close to the true value.
+- On censoring, even a location-oracle mask (masking exactly the clipped cells) makes TabPFN 78% to 157% worse: a clipped value is still close to the true value.
 - False flags on clean data are rare (0.3% of cells or less) but cost TabPFN 4.5% on Concrete and 21% on Airfoil.
 - Check against notebook 03: the baselines' clean MAEs match exactly; TabPFN differs by at most 0.033 in one fold (GPU arithmetic is not exactly repeatable).
 
