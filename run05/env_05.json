@@ -1,0 +1,9 @@
+{
+ "python": "3.13.18",
+ "sklearn": "1.6.1",
+ "numpy": "2.4.6",
+ "pandas": "2.2.3",
+ "tabpfn": "10.5.0",
+ "torch": "2.14.1+cu130",
+ "gpu": "Tesla T4"
+}
